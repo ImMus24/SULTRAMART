@@ -4,6 +4,7 @@ import { ThemeProvider } from "next-themes";
 import { Toaster } from "sonner";
 import "./globals.css";
 import { QueryProvider } from "@/lib/query-client";
+import { MockBootstrap } from "@/components/shared/mock-bootstrap";
 import { SiteShell } from "@/components/layout/site-shell";
 import { buildMetadata, viewport as baseViewport } from "@/lib/seo";
 
@@ -28,6 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-screen bg-background font-sans text-foreground antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <QueryProvider>
+            <MockBootstrap />
             <SiteShell>{children}</SiteShell>
             <Toaster position="top-right" richColors closeButton toastOptions={{ className: "rounded-xl font-sans" }} />
           </QueryProvider>

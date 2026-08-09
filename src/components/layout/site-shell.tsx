@@ -1,5 +1,3 @@
-import Link from "next/link";
-import { Logo } from "@/components/shared/logo";
 import { SiteNavbar } from "@/components/layout/site-navbar";
 import { SiteFooter } from "@/components/layout/site-footer";
 

@@ -68,7 +68,7 @@ export function InventoryPage() {
             <tbody className="divide-y divide-border">
               {inventory.map((p, i) => {
                 const level = p.stock <= 0 ? "Habis" : p.stock <= 15 ? "Menipis" : "Aman";
-                const levelBadge = p.stock <= 0 ? "destructive" as const : p.stock <= 15 ? "warning" as const : "success" as const;
+                const levelBadge = p.stock <= 0 ? ("destructive" as const) : p.stock <= 15 ? ("warning" as const) : ("success" as const);
                 return (
                   <motion.tr key={p.id} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: i * 0.03 }} className="hover:bg-muted/30">
                     <td className="px-5 py-3">

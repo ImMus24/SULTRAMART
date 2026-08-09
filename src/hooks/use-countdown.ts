@@ -43,5 +43,7 @@ export function useFlashSaleCountdown(): Countdown {
     return d;
   });
 
+  void setEnd;
+
   return useCountdown(end);
 }

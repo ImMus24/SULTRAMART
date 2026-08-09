@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, Search, ShoppingCart, Heart, Bell, User, ChevronDown, X, ShoppingBag } from "lucide-react";
+import { Menu, Search, Heart, ChevronDown, X, ShoppingBag } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import { Logo } from "@/components/shared/logo";
@@ -22,7 +22,7 @@ import { NAV_LINKS, DEFAULT_CATEGORIES } from "@/lib/seo";
 export function SiteNavbar() {
   const cartCount = useCartStore((s) => s.items.reduce((a, i) => a + i.qty, 0));
   const wishlistCount = useWishlistStore((s) => s.ids.length);
-  const { isAuthenticated, user } = useUserStore();
+  const user = useUserStore((s) => s.user);
   const openSearch = useSearchStore((s) => s.openSearch);
   const [mobileOpen, setMobileOpen] = useState(false);
 
